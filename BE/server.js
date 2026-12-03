@@ -14,7 +14,7 @@ app.post("/proxy/batalBooking", async (req, res) => {
   try {
     const { bookingId } = req.body;
     const consid = "30083";
-    const password = "0jWEBC4A21";
+    const password = "Su1Wq4Zu8";
     const timestamp = Math.floor(Date.now() / 1000);
     const dataSignature = consid + "&" + timestamp;
     const mappedTimeStamp = new Date(timestamp * 1000).toLocaleString(
@@ -58,7 +58,7 @@ app.post("/proxy/checkStatus", async (req, res) => {
   try {
     const { bookingId } = req.body;
     const consid = "30083";
-    const password = "0jWEBC4A21";
+    const password = "Su1Wq4Zu8";
     const timestamp = Math.floor(Date.now() / 1000);
     const dataSignature = consid + "&" + timestamp;
     const passphrase = consid + password + timestamp;
@@ -90,6 +90,21 @@ app.post("/proxy/checkStatus", async (req, res) => {
         },
       }
     );
+
+    const encryptedData = response.data?.response;
+
+    // Jika BPJS tidak mengirim field `response` (misal code 201 / error dari BPJS)
+    if (!encryptedData || typeof encryptedData !== "string") {
+      return res.json({
+        metadata: response.data?.metadata || {
+          code: 500,
+          message: "Response terenkripsi tidak ditemukan dari BPJS",
+        },
+        tasks: [],
+      });
+    }
+
+
     const key = crypto
       .createHash("sha256")
       .update(passphrase)
