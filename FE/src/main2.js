@@ -7,12 +7,12 @@ import Swal from 'sweetalert2';
 // ======================HIT BE BATALBOOKING START======================
 async function batalBooking(bookingId) {
     try {
-        const response = await axios.post("http://localhost:4005/proxy/batalBooking", {
-            bookingId,
-        });
-        // const response = await axios.post("http://175.154.33.223:4005/proxy/batalBooking", {
+        // const response = await axios.post("http://localhost:4005/proxy/batalBooking", {
         //     bookingId,
         // });
+        const response = await axios.post("http://175.154.33.223:4005/proxy/batalBooking", {
+            bookingId,
+        });
         // console.log("Response:", response.data.metadata);
         if (response.data.metadata.code == 200) {
             Swal.fire({
@@ -35,17 +35,17 @@ async function batalBooking(bookingId) {
         );
     }
 }
-// ======================HIT BE BATALBOOKING END======================
+// ======================HIT BE TASKID STATUS END======================
 
 // ======================HIT BE BATALANTRIAN START======================
 async function cekTaskIdStatus(bookingId) {
     try {
-        // const response = await axios.post("http://175.154.33.223:4005/proxy/batalAntrian", {
-        //     bookingId,
-        // });
-        const response = await axios.post("http://localhost:4005/proxy/checkStatus", {
+        const response = await axios.post("http://175.154.33.223:4005/proxy/checkStatus", {
             bookingId,
         });
+        // const response = await axios.post("http://localhost:4005/proxy/checkStatus", {
+        //     bookingId,
+        // });
         // console.log("Response:", response.data.metadata);
         if (response.data.metadata.code == 200) {
 
@@ -88,13 +88,14 @@ async function cekTaskIdStatus(bookingId) {
         );
     }
 }
-// ======================HIT BE BATALANTRIAN END======================
+// ======================HIT BE TASKID STATUS END======================
 
 
 // ======================HIT BE UPDATESTATUS START======================
 async function updateStatus(bookingId, taskId, miliSecondsDateTime) {
     try {
-        const response = await axios.post("http://localhost:4005/proxy/updateTaskId", {
+        // const response = await axios.post("http://localhost:4005/proxy/updateTaskId", {
+        const response = await axios.post("http://175.154.33.223:4005/proxy/updateTaskId", {
             bookingId, taskId, miliSecondsDateTime
         });
         console.log("Response:", response.data.metadata);
